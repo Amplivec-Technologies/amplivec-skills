@@ -21,6 +21,25 @@ The expanded multiline HTML text and sentence-boundary rules below are explicit 
 
 Apply the coding conventions, run the matching formatter, inspect its edits, and verify the final saved files with the same formatter again. Do not undo its mechanical layout afterward. When the formatter is unavailable, reproduce the verified profile as closely as possible and report that automatic equivalence remains unverified; visual similarity alone is not proof.
 
+## Line Endings
+
+Treat line endings as part of the required file format, not as an incidental property of the editing tool.
+
+Before editing any existing text file, determine its expected line ending in this order:
+
+1. The effective `.gitattributes` rule.
+2. The effective `.editorconfig` `end_of_line` setting.
+3. The file's existing consistent line ending.
+4. The established convention of the project and its primary IDE.
+
+Always preserve that expected line ending across the complete modified file. Patch and editing tools may insert `LF` lines into a `CRLF` file; after every edit, explicitly verify that the file does not contain mixed line endings and normalize the complete file when necessary.
+
+For Visual Studio-oriented projects on Windows, use `CRLF` for Visual Studio-managed source and project files when no repository configuration overrides it and the existing project convention is `CRLF`. This includes files such as `.cs`, `.cshtml`, `.csproj`, `.sln`, `.json`, and related configuration files.
+
+Do not force `CRLF` onto shell scripts, container files, generated artifacts, or files whose tooling or repository configuration requires `LF`. Repository configuration and verified tool requirements always take precedence over the Visual Studio fallback.
+
+Never deliver a modified text file with mixed `LF` and `CRLF` endings. When an existing file is already mixed, normalize it to its expected line ending as part of the requested edit and report the normalization if it materially expands the diff.
+
 ## Naming Conventions
 
 Unless the user or project explicitly specifies a different naming convention, prioritize the standard, most widely recognized naming conventions of the language and its ecosystem.
