@@ -56,7 +56,10 @@ Example for this profile:
 ### HTML and Partials
 
 - Use the detailed rules in the skill's HTML reference together with the formatter's actual output.
-- The built-in profile uses `html.format.wrapLineLength: 120` by default. Use it as the formatter's wrapping target, not a universal hard maximum or a reason to split attribute values and URLs.
+- The built-in profile defaults `html.format.wrapLineLength` to 120, but Amplivec's explicit hard
+  limit is 100 characters. Override or supplement the formatter output as necessary so that no
+  source-code line exceeds that limit, then verify that Format Document preserves the compliant
+  layout.
 - With `html.format.wrapAttributes: "auto"`, wrap between whole attributes when needed. Retain the provider's continuation indentation and closing angle-bracket placement.
 - With `html.format.indentInnerHtml: false`, keep `head` and `body` at the document-shell level. The observed project uses two spaces for children and continuation levels.
 - Apply Amplivec's explicit multiline-text rule: when a text container exceeds the effective line-length limit, put the opening tag, the indented text, and the aligned closing tag on separate lines. Use that expanded layout also when sentence separation makes the container multiline.

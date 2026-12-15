@@ -166,7 +166,11 @@ Permitted compact labeling and decoration units:
 - Use double quotes for attribute values and no spaces around `=`. Preserve attribute order unless changing it is explicitly requested or necessary for another requirement.
 - Preserve valueless HTML boolean attributes such as `required`, `disabled`, `hidden`, and `novalidate`. Preserve explicit ARIA values and existing `data-*` values or marker attributes; do not treat every attribute as an HTML boolean.
 - Keep attribute values, URLs, and other indivisible tokens intact. Do not split a quoted value merely to satisfy a character count if that would change its value or meaning.
-- Use the effective formatter's wrapping setting, including its verified default when the project has no override. For the built-in VS Code HTML profile, `html.format.wrapLineLength` defaults to 120. Treat it as a wrapping target rather than a hard maximum for indivisible tokens. Do not infer a different limit from the apparent width of neighboring lines. Structural readability still requires expanding dense markup even without a numeric limit.
+- Enforce Amplivec's hard limit of 100 characters per source-code line. The built-in VS Code HTML
+  profile defaults `html.format.wrapLineLength` to 120, so override or supplement its output when
+  necessary. Wrap between complete attributes or at safe text boundaries without changing rendered
+  content or attribute values. Structural readability can still require expanding dense markup
+  before it reaches the limit.
 
 ```html
 <input id="email" name="email" type="email" autocomplete="email"

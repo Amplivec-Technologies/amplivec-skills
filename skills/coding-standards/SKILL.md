@@ -17,7 +17,10 @@ Before formatting, read [IDE formatter compatibility and verification](reference
 
 Use explicit user requirements and project formatting configuration first, then the established IDE formatter profile, then this skill's fallback layout rules. For mechanical layout, the verified formatter output takes precedence over the fallback indentation, wrapping, whitespace, and brace examples below. Keep naming, documentation language, responsibility boundaries, and behavior requirements in force. Resolve conflicts explicitly rather than alternating between two incompatible layouts or changing formatter settings merely to make a check pass.
 
-The expanded multiline HTML text and sentence-boundary rules below are explicit Amplivec requirements, not optional formatter layout alternatives. If the selected formatter undoes them, report the profile conflict and resolve it without silently dropping these requirements or claiming a successful no-change check.
+The 100-character line limit, expanded multiline HTML text, and sentence-boundary rules below
+are explicit Amplivec requirements, not optional formatter layout alternatives. If the selected
+formatter undoes them, report the profile conflict and resolve it without silently dropping these
+requirements or claiming a successful no-change check.
 
 Apply the coding conventions, run the matching formatter, inspect its edits, and verify the final saved files with the same formatter again. Do not undo its mechanical layout afterward. When the formatter is unavailable, reproduce the verified profile as closely as possible and report that automatic equivalence remains unverified; visual similarity alone is not proof.
 
@@ -40,6 +43,13 @@ Do not force `CRLF` onto shell scripts, container files, generated artifacts, or
 
 Never deliver a modified text file with mixed `LF` and `CRLF` endings. When an existing file is already mixed, normalize it to its expected line ending as part of the requested edit and report the normalization if it materially expands the diff.
 
+## Explicit Variable Types
+
+Whenever a language supports both explicit and implicit local variable declarations, prefer the
+explicit, strongly typed declaration whenever the type can be written directly. This requirement
+is especially important in C#. Use implicit typing only when the language requires it or the type
+cannot be named.
+
 ## Naming Conventions
 
 Unless the user or project explicitly specifies a different naming convention, prioritize the standard, most widely recognized naming conventions of the language and its ecosystem.
@@ -52,6 +62,9 @@ When several naming styles are conventional in a language, follow the establishe
 
 Use the following conventions for C# unless explicitly overridden:
 
+- Prefer explicit, strongly typed local variable declarations instead of `var` whenever the type
+  can be written directly. Use `var` only when C# requires it, such as for anonymous types, or when
+  the type cannot be named in the declaration.
 - Local variables must use `camelCase`.
 - Private fields must use `camelCase` prefixed with an underscore (`_`).
 - Public properties must use `PascalCase`.
@@ -149,7 +162,7 @@ Comments referring specifically to a single line of code should be inline and pl
 Example:
 
 ```csharp
-var total = CalculateTotal(); // Calcula el importe total de la operación.
+decimal total = CalculateTotal(); // Calcula el importe total de la operación.
 ```
 
 ### Block Comments
@@ -296,7 +309,7 @@ The same requirement to use multiline bodies applies to other control flow struc
 Correct:
 
 ```csharp
-for (var i = 0; i < items.Count; i++)
+for (int i = 0; i < items.Count; i++)
 {
     Process(items[i]);
 }
@@ -314,7 +327,7 @@ while (condition)
 Correct:
 
 ```csharp
-foreach (var item in items)
+foreach (Item item in items)
 {
     Process(item);
 }
@@ -419,7 +432,7 @@ Leave exactly one blank line after a control flow structure when another stateme
 Example:
 
 ```csharp
-var customer = GetCustomer();
+Customer customer = GetCustomer();
 
 if (customer != null)
 {
@@ -496,7 +509,7 @@ Correct:
 ```csharp
 public void ProcessItems()
 {
-    foreach (var item in items)
+    foreach (Item item in items)
     {
         Process(item);
     }
@@ -640,9 +653,19 @@ Preserve semantics when wrapping expressions. In JavaScript, do not place a line
 
 ## Line Length
 
-Use the line-length or wrapping setting defined by the project and its effective formatter. This skill does not define a universal numeric maximum for all languages. Distinguish a formatter's wrapping target from a hard lint limit and from editor-only visual word wrapping.
+No line of source code may exceed 100 characters. Treat 100 characters as a hard limit, not as an
+editor-only visual guide or a formatter wrapping target. Configure or invoke the effective project
+formatter so that its output complies with this limit.
 
-When a condition, method invocation, expression, declaration, or other statement exceeds a configured limit, split it across multiple lines while preserving readability, semantics, and formatter-compatible indentation. Preserve indivisible URLs, attribute values, literals, and other tokens when splitting would alter their meaning.
+When a condition, method invocation, expression, declaration, or other statement would exceed the
+limit, split the complete statement across multiple lines according to this skill's indentation,
+continuation, delimiter, brace, and blank-line rules. Preserve readability and semantics rather
+than truncating content or relying on editor word wrap.
+
+Before completing work that has pending uncommitted changes, inspect every added or modified
+source-code line in those changes. Rewrite any line longer than 100 characters as a compliant
+multiline statement. Do not reformat unrelated unchanged code solely to correct a pre-existing
+long line.
 
 Apply the blank-line rules for multiline statements to the resulting statement.
 
@@ -672,9 +695,27 @@ When creating, modifying, refactoring, or reviewing HTML documents or partials, 
 - Keep short text-only elements, coherent inline fragments, and empty paired elements compact when compatible with the rules below.
 - When a text container such as `p` spans multiple lines because it exceeds the effective line-length limit, put its opening tag on its own line, begin the text on the next line indented one level, and put the closing tag on its own line aligned with the opening tag. Use the same expanded layout when sentence separation makes the container multiline. Inline phrasing such as `strong` or `a` can remain within the text, as detailed in the HTML reference.
 - In ordinary HTML prose, start the next sentence on a new source line after each sentence-ending period, even if both sentences would fit on one line. Use a source newline, not `br` or another paragraph. Preserve closing inline tags and punctuation attached to the sentence, and do not split decimals, abbreviations, URLs, email addresses, or whitespace-sensitive content.
-- Wrap long opening tags between complete attributes, indent continuation lines by two spaces, and keep `>` with the final attribute. Do not require one attribute per line or invent a numeric line-length limit.
+- Wrap opening tags as needed to keep every source-code line within 100 characters. Split only
+  between complete attributes, indent continuation lines by two spaces, and keep `>` with the final
+  attribute. Do not require one attribute per line when fewer lines satisfy the limit.
 - Use blank lines to separate major sections or logical groups, not every HTML element. Do not apply the blank-line rules for programming-language statements mechanically to markup.
 - Preserve rendered text, meaningful inline whitespace, attribute values, element order, and behavior when formatting. Formatting alone does not authorize changing copy, removing fallbacks, or modifying functionality.
+
+## Git Staging
+
+Whenever an AI agent is asked to make a change or makes a change while completing another task, it
+must preserve the Git index exactly as it was before the work began. Modifying staged changes is
+strictly prohibited unless the user explicitly requests that specific staging operation.
+
+All new changes introduced by the agent must remain unstaged. Never stage them automatically or
+move them into the index as part of editing, formatting, validation, testing, or preparing a result.
+Do not run `git add`, `git reset`, `git restore --staged`, `git commit`, or any equivalent command
+that changes the staged state unless the user explicitly asks for that operation.
+
+An agent may edit a file that already has staged changes when required by the task, but its edits
+must remain only in the working tree and the pre-existing staged version must remain unchanged.
+Before finishing, verify that the staged state is identical to its initial state and that every new
+agent-authored change is unstaged.
 
 ## Existing Code
 
@@ -685,7 +726,9 @@ When modifying existing code:
 3. Do not reformat unrelated files or unrelated sections solely to enforce these conventions.
 4. Preserve existing behavior unless the task explicitly requires behavioral changes.
 5. For a formatting/refactor task, verify whole-document formatting stability for all formattable files in scope. For a localized edit, do not silently broaden the task to unrelated formatting; report any existing whole-document drift that prevents that guarantee.
-6. Preserve the user's staged/unstaged separation. Compare formatter output in memory, through read-only checks, or in temporary copies when necessary; never stage, unstage, reset, or commit files merely to establish a formatting baseline.
+6. Follow the **Git Staging** requirements. Compare formatter output in memory, through read-only
+   checks, or in temporary copies when necessary; never alter the index merely to establish a
+   formatting baseline.
 
 ## Code Review
 
