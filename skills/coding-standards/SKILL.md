@@ -24,7 +24,16 @@ requirements or claiming a successful no-change check.
 
 Apply the coding conventions, run the matching formatter, inspect its edits, and verify the final saved files with the same formatter again. Do not undo its mechanical layout afterward. When the formatter is unavailable, reproduce the verified profile as closely as possible and report that automatic equivalence remains unverified; visual similarity alone is not proof.
 
-## Line Endings
+## Encoding and Line Endings
+
+Treat the effective `.editorconfig` and `.gitattributes` as the sources of truth for encoding,
+line endings, and indentation whenever creating or modifying files. Keep their rules consistent;
+report conflicting settings rather than choosing one silently. Use UTF-8 without BOM for new
+project text files unless an explicit repository rule or technical requirement says otherwise.
+Never change an existing file's encoding, BOM, or line endings arbitrarily. Verify encoding and
+line endings after editing, and preserve documented binary, generated, and third-party exceptions.
+Distinguish Git's normalized index representation from the working-tree line ending selected by
+the effective `eol` attribute; an LF index with a CRLF working tree is expected, not a conflict.
 
 Treat line endings as part of the required file format, not as an incidental property of the editing tool.
 
