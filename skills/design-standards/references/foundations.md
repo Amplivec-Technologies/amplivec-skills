@@ -75,28 +75,20 @@ Standardize this as:
 
 ## Typography
 
-The landing does not define a custom font family. It inherits Bootstrap 5's default sans-serif stack.
+Prefer the Manrope and Inter pairing used by `amplivec-landing-page` when developing Amplivec
+products and institutional sites.
 
-Treat the current canonical typography direction as:
-
-- Neutral sans-serif.
-- System-friendly.
-- Clear and practical rather than decorative.
-- Strong weight for headings.
-
-### Typographic hierarchy verified from usage
-
-- Hero title: `display-4`, `fw-bold`, compact line height.
-- Section title: `display-6` plus custom `font-weight: 800` and slight negative tracking.
-- Card titles: `h4` or `h5`.
-- Labels and microcopy: uppercase small text for section overlines.
-- Body copy: standard Bootstrap body size with softened contrast.
+- **Manrope** for headings, including hero titles, section and card titles, and heading-level
+  subtitles. Its geometric shapes echo the Amplivec logo.
+- **Inter** for body copy, introductory paragraphs, and interface text, including navigation,
+  buttons, labels, and secondary text. Its neutral shapes favor legibility.
 
 ### Standardization decisions
 
-- Prefer a neutral sans-serif family compatible with Bootstrap's default stack unless a newer Amplivec font decision exists.
+- Define the heading and body families in shared styles or tokens and provide a system sans-serif
+  fallback for each.
 - Use strong hierarchy through weight, size, and spacing rather than through many font families.
-- Reserve the heaviest weights for headings, section titles, and key actions.
+- Reserve the heaviest weights for headings and use smaller, legible sizes in dense interfaces.
 - Keep secondary text visually softer through color, not through tiny sizes.
 - Preserve compact headline tracking for section titles when a stronger brand voice is needed.
 
