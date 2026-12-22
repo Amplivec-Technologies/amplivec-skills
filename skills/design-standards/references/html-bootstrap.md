@@ -28,6 +28,11 @@ Follow that pattern:
 ## Shared Partials and Layout
 
 - Keep navbar, footer, and other repeated structures shared.
+- When a self-contained UI block can be rendered as a partial, prefer a partial from the first
+  use, even if it has only one caller. Use the project's existing inclusion mechanism so a
+  second caller can reuse the block without extracting or duplicating its markup.
+- Give independently reusable blocks their own partials. For example, place a feedback dialog
+  in its own partial even if the footer is the only component that opens it today.
 - Centralize repeated visual primitives such as cards, icon chips, badges, alerts, and form controls.
 - Do not duplicate the same component markup with slightly different classes in many pages.
 
