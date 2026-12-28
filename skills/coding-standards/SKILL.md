@@ -17,10 +17,10 @@ Before formatting, read [IDE formatter compatibility and verification](reference
 
 Use explicit user requirements and project formatting configuration first, then the established IDE formatter profile, then this skill's fallback layout rules. For mechanical layout, the verified formatter output takes precedence over the fallback indentation, wrapping, whitespace, and brace examples below. Keep naming, documentation language, responsibility boundaries, and behavior requirements in force. Resolve conflicts explicitly rather than alternating between two incompatible layouts or changing formatter settings merely to make a check pass.
 
-The 100-character line limit, expanded multiline HTML text, and sentence-boundary rules below
-are explicit Amplivec requirements, not optional formatter layout alternatives. If the selected
-formatter undoes them, report the profile conflict and resolve it without silently dropping these
-requirements or claiming a successful no-change check.
+The 100-character line limit, expanded multiline HTML text, and HTML and Markdown sentence
+boundaries below are explicit Amplivec requirements, not optional formatter layout alternatives.
+If the selected formatter undoes them, report the profile conflict and resolve it without
+silently dropping these requirements or claiming a successful no-change check.
 
 Apply the coding conventions, run the matching formatter, inspect its edits, and verify the final saved files with the same formatter again. Do not undo its mechanical layout afterward. When the formatter is unavailable, reproduce the verified profile as closely as possible and report that automatic equivalence remains unverified; visual similarity alone is not proof.
 
@@ -709,6 +709,29 @@ When creating, modifying, refactoring, or reviewing HTML documents or partials, 
   attribute. Do not require one attribute per line when fewer lines satisfy the limit.
 - Use blank lines to separate major sections or logical groups, not every HTML element. Do not apply the blank-line rules for programming-language statements mechanically to markup.
 - Preserve rendered text, meaningful inline whitespace, attribute values, element order, and behavior when formatting. Formatting alone does not authorize changing copy, removing fallbacks, or modifying functionality.
+
+## Markdown Formatting
+
+In Markdown prose paragraphs, including those in `README.md` files, start each sentence on a new
+source line, even if it would fit on the previous line.
+A long sentence may span several lines, but a source line must never contain parts of two
+different sentences.
+Split only at actual sentence boundaries, not at periods inside abbreviations, decimals, or URLs.
+
+Within a paragraph, use one plain newline between sentences; Markdown renders it as a space in
+normal prose.
+Between paragraphs, use two newlines (one blank line).
+Do not use trailing spaces, a backslash, or `<br>` to separate sentences within a paragraph.
+Apply this rule to prose paragraphs and preserve the syntax of tables and code blocks.
+
+```markdown
+El sitio se genera durante la publicación.
+El navegador recibe el HTML completo.
+
+El menú y el pie se mantienen como fragmentos compartidos
+que se incorporan a cada página al generar el sitio.
+Los enlaces están disponibles desde la primera respuesta.
+```
 
 ## Git Staging
 
