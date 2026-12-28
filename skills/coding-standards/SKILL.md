@@ -724,10 +724,16 @@ Between paragraphs, use two newlines (one blank line).
 Do not use trailing spaces, a backslash, or `<br>` to separate sentences within a paragraph.
 Apply this rule to prose paragraphs and preserve the syntax of tables and code blocks.
 
+Start each Markdown prose paragraph with `&nbsp;` on a line by itself to indent the rendered text.
+Start the first sentence on the very next line, with no blank line after `&nbsp;`.
+Do not put `&nbsp;` on the same line as the first sentence.
+
 ```markdown
+&nbsp;
 El sitio se genera durante la publicación.
 El navegador recibe el HTML completo.
 
+&nbsp;
 El menú y el pie se mantienen como fragmentos compartidos
 que se incorporan a cada página al generar el sitio.
 Los enlaces están disponibles desde la primera respuesta.
